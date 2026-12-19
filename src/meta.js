@@ -1,0 +1,2 @@
+// Автоматаар үүсгэсэн — гараар засварлахгүй
+export const META = {"center":[47.587619,106.171819],"ground":[2481635,2096722,9656610,6535462],"road_types":["residential","unclassified","path","track","service","trunk","tertiary","secondary","footway","cycleway","trunk_link","living_street","tertiary_link","motorway","steps","primary","secondary_link","primary_link","services","construction","rest_area","road","pedestrian","busway","raceway"],"ground_types":["water"],"waterway_types":["river","stream","drain","canal","ditch"]};

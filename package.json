@@ -1,0 +1,31 @@
+{
+  "name": "ubmaps",
+  "version": "1.0.0",
+  "description": "Browser-based 3D viewer for Ulaanbaatar city geometry",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "three.js",
+    "maps",
+    "ulaanbaatar",
+    "webgl",
+    "gis"
+  ],
+  "author": "Ovoodoo",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OvoodooGames/ubmaps.git"
+  },
+  "devDependencies": {
+    "vite": "^8.3.1"
+  },
+  "dependencies": {
+    "three": "^0.186.1"
+  }
+}

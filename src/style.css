@@ -1,0 +1,15 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7ee; }
+canvas { display: block; }
+#info, #fps {
+  position: fixed;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 10;
+}
+#info { top: 8px; left: 8px; }
+#fps  { top: 8px; right: 8px; }

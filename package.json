@@ -1,7 +1,7 @@
 {
   "name": "ubmaps",
   "version": "1.0.0",
-  "description": "Browser-based 3D viewer for Ulaanbaatar city geometry",
+  "description": "Lightweight OpenStreetMap to high-performance 3D city viewer",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -14,10 +14,11 @@
     "maps",
     "ulaanbaatar",
     "webgl",
-    "gis"
+    "gis",
+    "openstreetmap"
   ],
   "author": "Ovoodoo",
-  "license": "ISC",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/OvoodooGames/ubmaps.git"

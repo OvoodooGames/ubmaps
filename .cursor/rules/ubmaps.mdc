@@ -1,0 +1,37 @@
+---
+description: Project context for ubmaps, the OSM-to-3D city viewer
+alwaysApply: true
+---
+
+# ubmaps
+
+Open-source pipeline and library that converts OpenStreetMap building data into compact JSON and renders large 3D cities in the browser with Three.js.
+
+## Goal
+
+- Convert OSM building data into compact JSON.
+- Render large cities without lag using procedural generation and `InstancedMesh`.
+- Keep the stack browser-based: JavaScript, Three.js, OpenStreetMap. No heavy server required.
+
+## Compact JSON
+
+- Rectangular buildings: centre, rotation, width, length, height. No long property names.
+- Complex polygons: height plus `x,z` coordinates in a 1D array.
+- Coordinates in the current extract are stored in centimetres.
+
+## Current repository
+
+This repo currently contains the Three.js viewer and the Ulaanbaatar extract in `public/map_split/`. The live demo is https://ubmaps.mn.
+
+The OSM bbox download/conversion pipeline, reusable library packaging, JSON format spec, and bus routes are target work. Do not invent those modules if they are not in the tree.
+
+## Target deliverables
+
+- Clean open-source library under MIT.
+- Compact JSON format specification.
+- Interactive demo with real bus routes for Ulaanbaatar.
+- Documentation and examples so others can generate 3D cities for any place.
+
+## Data licence
+
+Viewer code is MIT. Map geometry derived from OpenStreetMap stays under ODbL and needs OSM attribution.

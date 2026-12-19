@@ -1,16 +1,28 @@
-# UB Maps 3D
+# ubmaps
 
-A browser-based 3D viewer for Ulaanbaatar city geometry. Buildings, gers, fences, roads, parking areas, and water are loaded as compact JSON tiles and rendered with [Three.js](https://threejs.org/).
+Lightweight OpenStreetMap to high-performance 3D city viewer.
 
-This repository is the public source for the viewer and the bundled city extract used to run it.
+ubmaps converts OpenStreetMap building data into a compact JSON format and renders large 3D cities in the browser with [Three.js](https://threejs.org/) `InstancedMesh`.
 
-## Features
+Live demo: [https://ubmaps.mn](https://ubmaps.mn)
 
-- Full-city 3D scene with progressive loading of map layers
-- Instanced meshes for rectangular buildings, gers, and fence segments
-- Polygon buildings triangulated in the browser
-- Distance-based level of detail for gers and fences
-- Mouse, wheel, and touch camera controls
+## Goal
+
+- Download OSM data by bounding box.
+- Convert buildings to compact JSON:
+  - Rectangular buildings: centre, rotation, width, length, height. No long property names.
+  - Complex polygons: height plus `x,z` coordinates in a 1D array.
+- Render thousands of buildings in the browser without lag.
+- Later: add recorded GPS + timestamp bus routes for Ulaanbaatar.
+
+## Current status
+
+This repository currently contains:
+
+- The Three.js viewer (`src/main.js`)
+- The Ulaanbaatar city extract used by the demo (`public/map_split/`)
+
+The OSM download/conversion pipeline, reusable library packaging, format specification, and bus routes are still in progress. Bus simulation, where present, currently uses synthetic data.
 
 ## Requirements
 
@@ -47,10 +59,10 @@ The viewer fetches these files from `public/map_split/`:
 
 | File | Contents |
 | --- | --- |
-| `rects.json` | Oriented rectangular buildings |
-| `circs.json` | Ger positions |
-| `polys.json` | Polygon buildings with height |
-| `roads.json` | Road centre lines by type |
+| `rects.json` | Oriented rectangular buildings: `cx, cy, angle, width, depth, height` |
+| `circs.json` | Ger positions: `x, y` |
+| `polys.json` | Polygon buildings: `[height, x, z, x, z, ...]` |
+| `roads.json` | Road centre lines: `[typeIndex, x, z, x, z, ...]` |
 | `fences.json` | Fence polylines |
 | `parkings.json` | Parking polygons |
 | `grounds.json` | Water / ground polygons |
@@ -58,12 +70,21 @@ The viewer fetches these files from `public/map_split/`:
 
 Coordinates in the extract are stored in centimetres.
 
+## Target deliverables
+
+- Clean open-source library
+- Compact JSON format specification
+- Interactive demo with real bus routes for Ulaanbaatar
+- Documentation and examples so others can generate 3D cities for any place
+
+Tech stack: JavaScript, Three.js, OpenStreetMap data, browser-based.
+
 ## Map data
 
-The geometry in `public/map_split/` is a processed extract for Ulaanbaatar. If this extract is derived from OpenStreetMap or another third-party dataset, keep the original attribution and share-alike terms with any redistribution.
+Map geometry in `public/map_split/` is derived from [OpenStreetMap](https://www.openstreetmap.org/copyright). © OpenStreetMap contributors. The data is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/).
 
 ## License
 
-The viewer source code is released under the [ISC License](LICENSE).
+The viewer source code is released under the [MIT License](LICENSE).
 
-Three.js is MIT-licensed. Vite is MIT-licensed.
+Three.js is MIT-licensed. Vite is MIT-licensed. OpenStreetMap data remains under ODbL.
